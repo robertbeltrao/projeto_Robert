@@ -1,0 +1,56 @@
+[gd_scene load_steps=8 format=3 uid="uid://dw3vvi71trlht"]
+
+[ext_resource type="Texture2D" uid="uid://bbgqsa5csr43h" path="res://PÁGINA 2.png" id="1_q3ap3"]
+[ext_resource type="Script" uid="uid://bmbushthtrcbr" path="res://touch_screen_button.gd" id="2_ggem8"]
+[ext_resource type="Script" uid="uid://c4v0cl7hjv6ld" path="res://cv_pagina_2.gd" id="2_ul1kg"]
+[ext_resource type="AudioStream" uid="uid://cmhwcxmivx1" path="res://pag2_audio.mp3" id="3_dg5vk"]
+[ext_resource type="Texture2D" uid="uid://2accciquxrj5" path="res://MapaNovo.png" id="5_p6tto"]
+[ext_resource type="Script" uid="uid://dkeupoxqwkla7" path="res://mapa_novo.gd" id="6_d0hih"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dg5vk"]
+
+[node name="Página2" type="Sprite2D"]
+position = Vector2(384, 512)
+texture = ExtResource("1_q3ap3")
+script = ExtResource("2_ul1kg")
+
+[node name="Anterior" type="TouchScreenButton" parent="."]
+position = Vector2(-329, 459)
+scale = Vector2(5, 4)
+shape = SubResource("RectangleShape2D_dg5vk")
+script = ExtResource("2_ggem8")
+pagina = "res://robertnode_2d.tscn"
+
+[node name="Proxima" type="TouchScreenButton" parent="."]
+position = Vector2(324, 468)
+scale = Vector2(5, 4)
+shape = SubResource("RectangleShape2D_dg5vk")
+script = ExtResource("2_ggem8")
+pagina = "res://CvFpagina_3.tscn"
+
+[node name="BotaoAudio" type="TextureButton" parent="."]
+offset_left = 213.0
+offset_top = -510.0
+offset_right = 329.0
+offset_bottom = -395.0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_dg5vk")
+
+[node name="MapaNovo" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(1.000025, 163.99997)
+scale = Vector2(0.9714287, 0.97904754)
+texture = ExtResource("5_p6tto")
+script = ExtResource("6_d0hih")
+
+[node name="BotaoMapa" type="Button" parent="."]
+offset_left = -232.0
+offset_top = -69.0
+offset_right = 234.0
+offset_bottom = 391.0
+mouse_default_cursor_shape = 2
+flat = true
+
+[connection signal="pressed" from="Anterior" to="Anterior" method="_on_pressed"]
+[connection signal="pressed" from="Proxima" to="Proxima" method="_on_pressed"]

@@ -1,0 +1,65 @@
+[gd_scene load_steps=7 format=3 uid="uid://bvplxkj0rxfkk"]
+
+[ext_resource type="Script" uid="uid://nfd3h08gay4p" path="res://cv_fpágina_5.gd" id="2_oy30p"]
+[ext_resource type="Script" uid="uid://bmbushthtrcbr" path="res://touch_screen_button.gd" id="3_wbo42"]
+[ext_resource type="VideoStream" uid="uid://4x6wtikfxu6t" path="res://Mitologia e Filosofia.ogv.ogv" id="4_rf1l4"]
+[ext_resource type="AudioStream" uid="uid://cw7eagjlo0ihq" path="res://auudio_pag5.mp3" id="5_8sk0a"]
+[ext_resource type="Texture2D" uid="uid://c0tp2nvb0a6bh" path="res://PÁGINA 5 (2).png" id="6_oy30p"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4keey"]
+
+[node name="Página5" type="Sprite2D"]
+position = Vector2(384, 512)
+texture = ExtResource("6_oy30p")
+script = ExtResource("2_oy30p")
+
+[node name="Próxima" type="TouchScreenButton" parent="."]
+position = Vector2(328, 463)
+scale = Vector2(5, 4)
+shape = SubResource("RectangleShape2D_4keey")
+script = ExtResource("3_wbo42")
+pagina = "res://CvFpagina_6.tscn"
+
+[node name="Anterior" type="TouchScreenButton" parent="."]
+position = Vector2(-325, 460)
+scale = Vector2(5, 4)
+shape = SubResource("RectangleShape2D_4keey")
+script = ExtResource("3_wbo42")
+pagina = "res://CvFpagina_4.tscn"
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="."]
+offset_left = -286.0
+offset_top = -12.0
+offset_right = 277.0
+offset_bottom = 276.0
+mouse_filter = 2
+stream = ExtResource("4_rf1l4")
+expand = true
+
+[node name="Play" type="TextureButton" parent="."]
+offset_left = -67.0
+offset_top = 308.0
+offset_right = -27.0
+offset_bottom = 348.0
+
+[node name="Stop" type="TextureButton" parent="."]
+offset_left = 21.0
+offset_top = 307.0
+offset_right = 61.0
+offset_bottom = 347.0
+
+[node name="BotaoAudio" type="TextureButton" parent="."]
+offset_left = 210.0
+offset_top = -499.0
+offset_right = 318.0
+offset_bottom = -400.0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_8sk0a")
+
+[connection signal="pressed" from="Próxima" to="." method="_on_touch_screen_button_2_pressed"]
+[connection signal="pressed" from="Próxima" to="Próxima" method="_on_pressed"]
+[connection signal="pressed" from="Anterior" to="Anterior" method="_on_pressed"]
+[connection signal="pressed" from="Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Stop" to="." method="_on_stop_pressed"]
+[connection signal="pressed" from="BotaoAudio" to="." method="_on_botao_audio_pressed"]

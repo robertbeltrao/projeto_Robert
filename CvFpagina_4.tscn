@@ -1,0 +1,95 @@
+[gd_scene load_steps=12 format=3 uid="uid://km8rrtv1l7b2"]
+
+[ext_resource type="Texture2D" uid="uid://xkiw82071til" path="res://PÁGINA 4 (2).png" id="1_bf48f"]
+[ext_resource type="Script" uid="uid://bmbushthtrcbr" path="res://touch_screen_button.gd" id="2_0ssw7"]
+[ext_resource type="Script" uid="uid://m48bd5fecyck" path="res://cv_fpagina_4.gd" id="2_8luky"]
+[ext_resource type="AudioStream" uid="uid://bq8pbjwge2n7w" path="res://pag4_audio.mp3" id="3_0ssw7"]
+[ext_resource type="Script" uid="uid://brq6bc4721woq" path="res://pergaminho.gd" id="5_bf48f"]
+[ext_resource type="Texture2D" uid="uid://clnvnqd3nao2c" path="res://pergaminho_enroladooo-removebg-preview.png" id="6_86j06"]
+[ext_resource type="Texture2D" uid="uid://drfx6geygsta3" path="res://Carta_de_pergamino_-_Editado_11-removebg-preview.png" id="7_86j06"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_bf48f"]
+distance = -100.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8i6x5"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lt6fd"]
+radius = 59.32367
+height = 298.74774
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_86j06"]
+
+[node name="Página4" type="Sprite2D"]
+position = Vector2(384, 512)
+texture = ExtResource("1_bf48f")
+script = ExtResource("2_8luky")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(40, -29)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-20, 222)
+shape = SubResource("WorldBoundaryShape2D_bf48f")
+
+[node name="Proxima" type="TouchScreenButton" parent="."]
+position = Vector2(328, 463)
+scale = Vector2(5, 4)
+shape = SubResource("RectangleShape2D_8i6x5")
+script = ExtResource("2_0ssw7")
+pagina = "res://CvFpagina_5.tscn"
+
+[node name="Anterior" type="TouchScreenButton" parent="."]
+position = Vector2(-322, 466)
+scale = Vector2(5, 4)
+shape = SubResource("RectangleShape2D_8i6x5")
+script = ExtResource("2_0ssw7")
+pagina = "res://CvFpagina_3.tscn"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_0ssw7")
+
+[node name="BotaoAudio" type="TextureButton" parent="."]
+offset_left = 215.0
+offset_top = -507.0
+offset_right = 328.0
+offset_bottom = -391.0
+
+[node name="Pergaminho" type="RigidBody2D" parent="."]
+z_index = 10
+position = Vector2(222, 28)
+input_pickable = true
+script = ExtResource("5_bf48f")
+
+[node name="Sprite2D" type="Sprite2D" parent="Pergaminho"]
+position = Vector2(-236, -420.25)
+scale = Vector2(0.536, 0.505)
+texture = ExtResource("6_86j06")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pergaminho"]
+position = Vector2(-225, -421)
+rotation = -8.415613
+shape = SubResource("CapsuleShape2D_lt6fd")
+
+[node name="AreaToque" type="Area2D" parent="Pergaminho"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pergaminho/AreaToque"]
+shape = SubResource("CapsuleShape2D_86j06")
+
+[node name="PergaminhoAberto" type="Sprite2D" parent="Pergaminho"]
+position = Vector2(-389.00006, -612)
+rotation = -0.5779858
+scale = Vector2(1.1516991, 1.1122112)
+texture = ExtResource("7_86j06")
+
+[node name="Button" type="Button" parent="Pergaminho"]
+offset_left = -419.00003
+offset_top = -392.99997
+offset_right = -153.02869
+offset_bottom = -270.14435
+rotation = -0.6292273
+flat = true
+
+[connection signal="pressed" from="Proxima" to="Proxima" method="_on_pressed"]
+[connection signal="pressed" from="Anterior" to="Anterior" method="_on_pressed"]

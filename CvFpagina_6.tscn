@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3 uid="uid://twb6ke86rnnk"]
+
+[ext_resource type="Texture2D" uid="uid://besx3gmxnbjwc" path="res://PÁGINA 6.png" id="1_a6wf2"]
+[ext_resource type="Script" uid="uid://bmbushthtrcbr" path="res://touch_screen_button.gd" id="2_3shey"]
+[ext_resource type="Script" uid="uid://c1hy87y4s4ufm" path="res://cv_fpagina_6.gd" id="2_lng64"]
+[ext_resource type="AudioStream" uid="uid://kdo4v76bafyx" path="res://pag6_audio.mp3" id="4_578kk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3oeq4"]
+
+[node name="Página6" type="Sprite2D"]
+position = Vector2(384, 512)
+texture = ExtResource("1_a6wf2")
+script = ExtResource("2_lng64")
+
+[node name="Proxima" type="TouchScreenButton" parent="."]
+position = Vector2(326, 464)
+scale = Vector2(5, 4)
+shape = SubResource("RectangleShape2D_3oeq4")
+script = ExtResource("2_3shey")
+pagina = "res://CvFpagina_7.tscn"
+
+[node name="Anterior" type="TouchScreenButton" parent="."]
+position = Vector2(-322, 461)
+scale = Vector2(5, 4)
+shape = SubResource("RectangleShape2D_3oeq4")
+script = ExtResource("2_3shey")
+pagina = "res://CvFpagina_5.tscn"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_578kk")
+
+[node name="BotaoAudio" type="TextureButton" parent="."]
+offset_left = 216.0
+offset_top = -509.0
+offset_right = 327.0
+offset_bottom = -392.0
+
+[connection signal="pressed" from="Proxima" to="Proxima" method="_on_pressed"]
+[connection signal="pressed" from="Anterior" to="Anterior" method="_on_pressed"]
